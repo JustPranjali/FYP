@@ -35,10 +35,20 @@ def simulate():
         return jsonify({"status": "success", "data": results})
     except Exception as e:
         return jsonify({"status": "error", "message": str(e)}), 400
-
 @app.route("/plots/<filename>")
 def serve_plot(filename):
     return send_from_directory(os.path.abspath("results/plots"), filename)
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5002)
+    if os.environ.get("WERKZEUG_RUN_MAIN") != "true":
+        print("\n" + "="*85)
+        print("               AGRISMART MULTI-SENSOR ABLATION STUDY COMPARATIVE RESULTS")
+        print("="*85)
+        try:
+            from sar_ablation_study import run_ablation_study
+            run_ablation_study()
+        except Exception as e:
+            print(f"Could not run ablation study at startup: {e}")
+        print("="*85 + "\n")
+
+    app.run(debug=True, port=5004)

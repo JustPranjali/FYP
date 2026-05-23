@@ -111,8 +111,8 @@ def run_model_comparison(df):
 
     # 1. Random Forest
     rf_model = RandomForestRegressor(n_estimators=100, max_depth=6, random_state=42)
-    start_time = time.time()
     rf_model.fit(X_train.to_numpy(), y_train)
+    start_time = time.time()
     rf_preds = rf_model.predict(X_test.to_numpy())
     rf_time = (time.time() - start_time) * 1000 # ms
     rf_rmse = mean_squared_error(y_test, rf_preds) ** 0.5
@@ -121,8 +121,8 @@ def run_model_comparison(df):
 
     # 2. Gradient Boosting (Alternative to XGBoost, native to Scikit-Learn)
     gb_model = GradientBoostingRegressor(n_estimators=100, max_depth=6, learning_rate=0.1, random_state=42)
-    start_time = time.time()
     gb_model.fit(X_train.to_numpy(), y_train)
+    start_time = time.time()
     gb_preds = gb_model.predict(X_test.to_numpy())
     gb_time = (time.time() - start_time) * 1000
     gb_rmse = mean_squared_error(y_test, gb_preds) ** 0.5
